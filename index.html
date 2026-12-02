@@ -18,15 +18,21 @@ html,body{margin:0;height:100%;background:#0b2542;overflow:hidden;font-family:Ta
 #s div{margin-top:16px;font-size:18px;font-weight:bold;text-align:center;padding:0 16px}
 #s a{display:none;margin-top:22px;color:#fff;background:rgba(255,255,255,.18);padding:10px 18px;border-radius:12px;text-decoration:none;font-size:15px}
 @keyframes p{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#i{position:fixed;bottom:14px;left:14px;z-index:3;display:none;background:#0f766e;color:#fff;border:2px solid #fff;border-radius:24px;padding:10px 16px;font-size:15px;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer}
 </style>
 </head>
 <body>
 <div id="s"><img src="icon-512.png" alt=""><div>عيادة الدكتور خالد هشام اللحام</div><a id="o" href="https://script.google.com/macros/s/AKfycbzFcEM-m5QvxhHEMdTltT1h1J0QgEOI3zKd5CYFiPr-3y8nXZdQRll96mV5R-UoVMDb6A/exec" target="_top">افتح النظام مباشرة</a></div>
 <iframe id="f" src="https://script.google.com/macros/s/AKfycbzFcEM-m5QvxhHEMdTltT1h1J0QgEOI3zKd5CYFiPr-3y8nXZdQRll96mV5R-UoVMDb6A/exec" allow="clipboard-write; camera; microphone; fullscreen" title="عيادة"></iframe>
+<button id="i" type="button">تثبيت التطبيق</button>
 <script>
 var f=document.getElementById('f'),s=document.getElementById('s');
 f.addEventListener('load',function(){setTimeout(function(){s.style.opacity=0;setTimeout(function(){s.style.display='none';},500);},400);});
 setTimeout(function(){document.getElementById('o').style.display='inline-block';},9000);
+var dp=null,ib=document.getElementById('i');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;ib.style.display='block';});
+ib.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;ib.style.display='none';});});
+window.addEventListener('appinstalled',function(){ib.style.display='none';});
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
 </body>
